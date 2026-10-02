@@ -1,4 +1,6 @@
 return {
+    cursorSize                 = 24,
+    cursorTheme                = "Bibata-Caelestia",
     -- Apps
     terminal = "kitty",
     browser = "zen-browser",
@@ -40,6 +42,7 @@ return {
     kbTodoWs = "SUPER + T",
     kbSteamWs = "SUPER + P",
     kbOnTogetherWs = "SUPER + O",
+    kbCalendar = "CTRL + SHIFT + SPACE",
 
     -- Apps
     kbTerminal = "SUPER + SLASH",

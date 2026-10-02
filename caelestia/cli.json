@@ -6,7 +6,11 @@
             },
             "feishin": {
                 "enable": true,
-                "match": [{ "class": "feishin" }],
+                "match": [
+                    {
+                        "class": "feishin"
+                    }
+                ],
                 "move": true,
                 "command": [
                     "feishin"
@@ -14,7 +18,11 @@
             },
             "soundcloud": {
                 "enable": true,
-                "match": [{ "class": "chrome-soundcloud.com__-Default" }],
+                "match": [
+                    {
+                        "class": "chrome-soundcloud.com__-Default"
+                    }
+                ],
                 "move": true
             }
         },
@@ -27,70 +35,117 @@
                     }
                 ],
                 "move": true
-            },
-            "calendar": {
-                "enable": true,
-                "match": [
-                    { "class": "chrome-calendar.google.com__calendar-Default" }
-                ],
-
-                "move": true
-            },
-            "mail": {
-                "enable": true,
-                "match": [{ "class": "chrome-mail.google.com__mail_-Default" }],
-
-                "move": true
             }
         },
         "steam": {
             "steamapp": {
                 "enable": true,
-                "match": [{ "title": "Steam" }],
+                "match": [
+                    {
+                        "title": "Steam"
+                    }
+                ],
                 "move": true
             }
         },
         "on_together": {
             "game": {
                 "enable": true,
-                "match": [{ "initialTitle": "On-Together" }],
+                "match": [
+                    {
+                        "initialTitle": "On-Together"
+                    }
+                ],
                 "move": true
             }
         },
         "todo": {
             "todoist": {
                 "enable": true,
-                "match": [{ "class": "Todoist" }],
+                "match": [
+                    {
+                        "class": "Todoist"
+                    }
+                ],
                 "move": true
             },
             "notion": {
                 "enable": true,
-                "match": [{ "class": "chrome-www.notion.so__-Default" }],
+                "match": [
+                    {
+                        "class": "chrome-www.notion.so__-Default"
+                    }
+                ],
                 "move": true
             },
             "obsidian": {
                 "enable": true,
-                "match": [{"class": "obsidian"}],
+                "match": [
+                    {
+                        "class": "obsidian"
+                    }
+                ],
                 "move": true,
-                "command": ["obsidian"]
+                "command": [
+                    "obsidian"
+                ]
             }
         },
         "communication": {
             "discord": {
                 "enable": true,
-                "match": [{ "class": "discord" }],
-                "command": ["discord"],
+                "match": [
+                    {
+                        "class": "discord"
+                    }
+                ],
+                "command": [
+                    "discord"
+                ],
                 "move": true
             },
             "slack": {
                 "enable": true,
-                "match": [{ "class": "slack" }],
+                "match": [
+                    {
+                        "class": "slack"
+                    }
+                ],
                 "move": true
             },
             "zapzap": {
                 "enable": true,
-                "match": [{"class": "com.rtosta.zapzap"}],
+                "match": [
+                    {
+                        "class": "com.rtosta.zapzap"
+                    }
+                ],
                 "move": true
+            }
+        },
+        "sysmon": {
+            "btop": {
+                "enable": true,
+                "match": [
+                    {
+                        "class": "btop",
+                        "title": "btop",
+                        "workspace": {
+                            "name": "special:sysmon"
+                        }
+                    }
+                ],
+                "command": [
+                    "kitty",
+                    "--class",
+                    "btop",
+                    "--title",
+                    "btop",
+                    "-e",
+                    "fish",
+                    "-C",
+                    "exec btop"
+                ]
             }
         }
     },

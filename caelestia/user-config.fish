@@ -69,3 +69,4 @@ export LD_LIBRARY_PATH="/usr/lib"
 export EDITOR="nvim"
 
 set -gx LASTFM_API_KEY '32a3a64b867ca0e657cd109f72dd8acd'
+set -gx TERMINAL kitty

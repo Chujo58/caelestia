@@ -29,6 +29,15 @@ hl.monitor({
 })
 
 hl.monitor({
+    output = "DP-4",
+    -- mode = "preferred",
+    -- mode = "1680x1050@60",
+    position = "auto-left",
+    scale = 1,
+    -- mirror = "eDP-1"
+})
+
+hl.monitor({
     output = "DP-3",
     mode = "preferred",
     position = "auto-left",
@@ -64,6 +73,24 @@ hl.gesture({
 
 hl.gesture({
     fingers = vars.gestureFingers,
+    direction = "up",
+    mods = "SUPER",
+    action = function()
+        hl.dispatch(hl.dsp.layout("cyclenext"))
+    end,
+})
+
+hl.gesture({
+    fingers = vars.gestureFingers,
+    direction = "down",
+    mods = "SUPER",
+    action = function()
+        hl.dispatch(hl.dsp.layout("cycleprev"))
+    end,
+})
+
+hl.gesture({
+    fingers = vars.gestureFingers,
     direction = "swipe",
     action = "move",
 })
@@ -72,33 +99,43 @@ hl.gesture({
     fingers = vars.gestureFingersMore,
     direction = "pinchin",
     action = function()
-        hl.exec_cmd("~/.config/caelestia/scripts/finger_gesture.sh outward")
+        -- hl.exec_cmd("~/.config/caelestia/scripts/finger_gesture.sh outward")
+        local active_win = hl.get_active_window()
+        if active_win ~= nil then
+            -- If not floating and not fullscreen already
+            if active_win.fullscreen == 0 and not active_win.floating then
+                hl.dispatch(hl.dsp.window.fullscreen({mode="fullscreen", action="toggle"}))
+            -- If floating
+            elseif active_win.floating then
+                hl.dispatch(hl.dsp.window.float({action="toggle"}))
+            end 
+        end
     end,
 })
+
 hl.gesture({
     fingers = vars.gestureFingersMore,
     direction = "pinchout",
     action = function()
-        hl.exec_cmd("~/.config/caelestia/scripts/finger_gesture.sh inward")
+        -- hl.exec_cmd("~/.config/caelestia/scripts/finger_gesture.sh inward")
+        local active_win = hl.get_active_window()
+        if active_win ~= nil then
+            -- If fullscreen in some way and not floating
+            if active_win.fullscreen > 0 and not active_win.floating then
+                hl.dispatch(hl.dsp.window.fullscreen({mode="fullscreen", action="unset"}))
+            elseif active_win.fullscreen == 0 and not active_win.floating then
+                hl.dispatch(hl.dsp.window.float({action="toggle"}))
+            end
+        end
     end,
 })
--- hl.gesture({
---     fingers = vars.gestureFingersMore,
---     direction = "pinchout",
---     action = "float",
--- })
-
--- hl.gesture({
---     fingers = vars.gestureFingersMore,
---     direction = "pinchin",
---     action = "fullscreen"
--- })
 
 hl.gesture({
     fingers = vars.gestureFingersMore,
     direction = "up",
     action = function()
         hl.exec_cmd("qs ipc -c overview call overview toggle")
+        -- hl.exec_cmd("caelestia shell overview toggle")
     end,
 })
 
@@ -107,6 +144,7 @@ hl.gesture({
     direction = "down",
     action = function()
         hl.exec_cmd("qs ipc -c overview call overview toggle")
+        -- hl.exec_cmd("caelestia shell overview toggle")
     end,
 })
 
@@ -128,12 +166,13 @@ hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("/home/chujo/.config/caelestia/
     locked = true,
 })
 
-hl.bind("CTRL + ALT + SUPER + R", hl.dsp.exec_cmd("/home/chujo/.config/caelestia/scripts/reload_caelestia.sh"))
+-- hl.bind("CTRL + ALT + SUPER + R", hl.dsp.exec_cmd("/home/chujo/.config/caelestia/scripts/reload_caelestia.sh"))
 
 hl.bind("SUPER + ALT + RIGHT", hl.dsp.window.move({ workspace = "+1" }))
 hl.bind("SUPER + ALT + LEFT", hl.dsp.window.move({ workspace = "-1" }))
 
 hl.bind("SUPER + TAB", hl.dsp.exec_cmd("qs ipc -c overview call overview toggle"))
+-- hl.bind("SUPER + TAB", hl.dsp.exec_cmd("caelestia shell overview toggle"))
 
 hl.bind("CTRL + SUPER + UP", hl.dsp.exec_cmd("caelestia shell hypr cycleSpecialWorkspace prev"))
 hl.bind("CTRL + SUPER + DOWN", hl.dsp.exec_cmd("caelestia shell hypr cycleSpecialWorkspace next"))
@@ -162,6 +201,7 @@ hl.bind("SUPER + DOWN", hl.dsp.layout("cycleprev"))
 -- Workspace keybinds
 hl.bind(vars.kbSteamWs, hl.dsp.exec_cmd("caelestia toggle steam"))
 hl.bind(vars.kbOnTogetherWs, hl.dsp.exec_cmd("caelestia toggle on_together"))
+hl.bind(vars.kbCalendar, hl.dsp.exec_cmd("caelestia toggle google"))
 
 -- Utilities keybinds
 hl.bind(vars.kbSettings, hl.dsp.exec_cmd("caelestia shell nexus open"))
@@ -172,6 +212,8 @@ hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("/home/chujo/.config/caelestia/scri
 hl.bind("SUPER + SHIFT + CTRL + S", hl.dsp.global("caelestia:screenshotFreezeClip"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.global("caelestia:screenshotFreeze"))
 
+hl.bind(vars.kbClipboard, hl.dsp.exec_cmd("stowaway --toggle"))
+hl.bind(vars.kbEmoji, hl.dsp.exec_cmd("stowaway --emoji"))
 -- Workspace Rules
 hl.workspace_rule({ workspace = "special:special", layout = "scrolling" })
 hl.workspace_rule({ workspace = "special:communication", layout = "monocle" })
@@ -179,11 +221,12 @@ hl.workspace_rule({ workspace = "special:music", layout = "monocle" })
 hl.workspace_rule({ workspace = "special:sysmon", layout = "monocle" })
 
 -- Window Rules
+hl.window_rule({ match = { class = "^kitty$" }, fullscreen = false, fullscreen_state = 0 })
 hl.window_rule({ match = { class = "^(Zoom)$" }, float = true, center = true })
 hl.window_rule({ match = { class = "^Chat$" }, float = true })
 
 hl.window_rule({ match = { class = "^(slack|com.rtosta.zapzap)$" }, workspace = "special:communication" })
-hl.window_rule({ match = { class = "thunar", workspace = "special:communication" }, float = true, size = { 1200, 800 } })
+hl.window_rule({ match = { class = "(thunar|atlas)", workspace = "special:communication" }, float = true, size = { 1200, 800 } })
 
 hl.window_rule({ match = { class = "Todoist|cohesion|obsidian" }, workspace = "special:todo" })
 
@@ -205,6 +248,15 @@ hl.window_rule({
     tag = "+hyprglass_disabled",
 })
 
+hl.window_rule({
+    match = {
+        class = "Routine"
+    },
+    fullscreen = true,
+    fullscreen_state = "0 2",
+    workspace = "special:google"
+})
+
 -- Plugins
 if hl.plugin.dynamic_cursors then
     hl.config({ plugin = { dynamic_cursors = {
@@ -213,7 +265,7 @@ if hl.plugin.dynamic_cursors then
     } } })
 
     -- Add a keybind to zoom into the mouse
-    hl.bind("SUPER + CTRL + Z", hl.plugin.dynamic_cursors.dsp_magnify({ duration = 2000, size = 4.0 }))
+    hl.bind(vars.kbZoomMouse, hl.plugin.dynamic_cursors.dsp_magnify({ duration = 2000, size = 5.0 }))
 end
 
 hl.window_rule({
@@ -228,4 +280,11 @@ hl.window_rule({
     float = true,
     center = true,
     size = {1000, 620}
+})
+
+hl.layer_rule({
+    match = {
+        namespace = "stowaway",
+    },
+    no_anim = true,
 })

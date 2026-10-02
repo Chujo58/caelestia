@@ -726,7 +726,8 @@ vim.opt.clipboard = "unnamedplus"
 
 -- LaTeX stuff
 vim.g.vimtex_quickfix_mode = 0
-vim.g.vimtex_compiler_method = "pdflatex"
+vim.g.vimtex_compiler_method = "latexmk"
+-- vim.g.vimtex_compiler_method = "pdflatex"
 
 vim.g.vimtex_indent_on_ampersands = 0
 vim.g.vimtex_view_method = "sioyek"
@@ -829,6 +830,22 @@ local servers = {
     filetypes = { "tex", "plaintex" },
   },
 
+  ltex = {
+    cmd = { "ltex-ls" },
+    filetypes = { "markdown", "text", "tex", "plaintex", "bib" },
+    settings = {
+      ltex = {
+        language = "en-US",
+        -- turn off rules that are too noisy for your writing style
+        disabledRules = {
+          ["en-US"] = { "PROFANITY" },
+        },
+        -- optional: point at a dictionary/false-positive file per project
+        -- dictionary = { ["en-US"] = { "neovim", "lazy.nvim" } },
+      },
+    },
+  },
+
   qml = {
     cmd = { "qml-language-server" },
     filetypes = { "qml" },
@@ -853,15 +870,15 @@ local null_ls = require("null-ls")
 
 null_ls.setup({
   sources = {
-    null_ls.builtins.diagnostics.languagetool.with({
-      filetypes = { "markdown", "tex", "latex" },
-      args = {
-        "--api-url",
-        "http://localhost:8010/v2/check", -- Pointing to your systemd port override
-        "--language",
-        "en-US",
-      },
-    }),
+    -- null_ls.builtins.diagnostics.languagetool.with({
+    --   filetypes = { "markdown", "tex", "latex" },
+    --   args = {
+    --     "--api-url",
+    --     "http://localhost:8010/v2/check", -- Pointing to your systemd port override
+    --     "--language",
+    --     "en-US",
+    --   },
+    -- }),
     null_ls.builtins.diagnostics.proselint.with({
       filetypes = {
         "markdown",

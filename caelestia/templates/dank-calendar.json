@@ -1,0 +1,32 @@
+{
+    "name": "Caelestia Dynamic",
+
+    "primary":           "#{{primary.hex}}",
+    "primaryText":       "#{{onPrimary.hex}}",
+    "primaryContainer":  "#{{primaryContainer.hex}}",
+
+    "secondary":         "#{{secondary.hex}}",
+    "surfaceTint":       "#{{primary.hex}}",
+
+    "surface":             "#{{surface.hex}}",
+    "surfaceText":         "#{{onSurface.hex}}",
+    "surfaceVariant":      "#{{surfaceVariant.hex}}",
+    "surfaceVariantText":  "#{{onSurfaceVariant.hex}}",
+
+    "surfaceContainerLowest":  "#{{surfaceContainerLowest.hex}}",
+    "surfaceContainerLow":     "#{{surfaceContainerLow.hex}}",
+    "surfaceContainer":        "#{{surfaceContainer.hex}}",
+    "surfaceContainerHigh":    "#{{surfaceContainerHigh.hex}}",
+    "surfaceContainerHighest": "#{{surfaceContainerHighest.hex}}",
+
+    "background":     "#{{background.hex}}",
+    "backgroundText": "#{{onSurface.hex}}",
+
+    "outline": "#{{outline.hex}}",
+
+    "error":   "#{{error.hex}}",
+    "warning": "#{{tertiary.hex}}",
+    "info":    "#{{secondary.hex}}",
+
+    "matugen_type": "scheme-tonal-spot"
+}

@@ -2,7 +2,8 @@
 echo $WALLPAPER_PATH
 
 # Caelestia Greeter Dynamic theme sync.
-sudo -n caelestia-greeter --sync
+sudo -n astra-airlock --sync
+sudo /usr/local/bin/bibata-caelestia-builder
 
 # AWWW for animated wallpapers
 # awww img ~/.local/state/caelestia/wallpaper/current --transition-type grow --transition-pos center --transition-duration 2
