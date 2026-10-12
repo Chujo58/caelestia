@@ -30,7 +30,7 @@ hl.monitor({
 
 hl.monitor({
     output = "DP-4",
-    -- mode = "preferred",
+    mode = "preferred",
     -- mode = "1680x1050@60",
     position = "auto-left",
     scale = 1,
@@ -257,16 +257,6 @@ hl.window_rule({
     workspace = "special:google"
 })
 
--- Plugins
-if hl.plugin.dynamic_cursors then
-    hl.config({ plugin = { dynamic_cursors = {
-        enabled = true,
-        mode = "none",
-    } } })
-
-    -- Add a keybind to zoom into the mouse
-    hl.bind(vars.kbZoomMouse, hl.plugin.dynamic_cursors.dsp_magnify({ duration = 2000, size = 5.0 }))
-end
 
 hl.window_rule({
     match = { title = ".*Atlas File Picker.*" },
@@ -288,3 +278,36 @@ hl.layer_rule({
     },
     no_anim = true,
 })
+
+-- Plugins
+if hl.plugin.dynamic_cursors then
+    hl.config({ plugin = { dynamic_cursors = {
+        enabled = true,
+        mode = "none",
+    } } })
+
+    -- Add a keybind to zoom into the mouse
+    hl.bind(vars.kbZoomMouse, hl.plugin.dynamic_cursors.dsp_magnify({ duration = 2000, size = 5.0 }))
+end
+
+if hl.plugin.seam then
+hl.config({
+    -- general = { gaps_in = 0, gaps_out = 0 },
+    decoration = { rounding = 0 },
+    plugin = {
+        seam = {
+            enabled = true,
+            rounding = vars.windowSeamRounding,
+            rounding_power = vars.windowRoundingPower,
+            round_borders = true,
+            round_shadows = true,
+            seam_radius = 2,
+            animate = true,
+            animation_speed = 300,
+            force_round_risky_surfaces = true
+        },
+    },
+})
+hl.plugin.seam.rule({class="^(discord|slack|com.rtosta.zapzap)$", seam=false})
+-- hl.plugin.seam.rule({class="discord", seam=false})
+end

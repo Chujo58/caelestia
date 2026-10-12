@@ -164,7 +164,7 @@
             "activeLabel": "󰮯",
             "activeTrail": false,
             "capitalisation": "Preserve",
-            "displayType": "Text",
+            "displayType": "Shapes",
             "label": "  ",
             "maxWindowIcons": 5,
             "occupiedBg": true,
@@ -737,7 +737,7 @@
             "vpnChanged": true
         },
         "vpn": {
-            "enabled": true,
+            "enabled": false,
             "provider": [
                 {
                     "connectCmd": [

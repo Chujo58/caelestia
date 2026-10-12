@@ -18,8 +18,9 @@ return {
 
     -- Window styling
     windowOpacity = 1,
-    windowRounding = 18,
+    windowRounding = 0,
     windowBorderSize = 2,
+    windowSeamRounding = 18,
 
     -- Misc
     volumeStep = 5,
@@ -36,6 +37,7 @@ return {
     kbWindowFullscreen = "ALT + SHIFT + F",
     kbWindowBorderedFullscreen = "ALT + F",
     kbToggleWindowFloating = "ALT + T",
+    kbPinWindow                = "ALT + P",
     kbCloseWindow = "ALT + Q",
 
     -- Special workspaces toggles
